@@ -13,7 +13,7 @@ export default function App() {
   return (
     <div className="min-h-screen">
       <header className="absolute inset-x-0 top-0 z-20 flex items-center px-6 py-5 md:px-14">
-        <span className="text-2xl font-black tracking-widest text-red-600">NETFLIX CLONE</span>
+        <h1 className="text-2xl font-black tracking-widest text-red-600">NETFLIX CLONE</h1>
       </header>
       <main>
         <HeroBanner content={featured} />
