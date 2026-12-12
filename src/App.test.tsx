@@ -1,13 +1,13 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import App from './App'
 
 describe('App', () => {
-  it('should render the application name in the header', () => {
+  it('should render the logo in the header', () => {
     // Given / When
     render(<App />)
 
     // Then
-    expect(screen.getByRole('banner')).toHaveTextContent('NETFLIX CLONE')
+    expect(within(screen.getByRole('banner')).getByRole('img', { name: 'Netflix Clone' })).toBeInTheDocument()
   })
 
   it('should render the featured content banner on the home page', () => {
