@@ -1,8 +1,9 @@
-import { useState } from 'react'
 import { Link, NavLink } from 'react-router'
-import { CaretIcon, KIDS_ICON_SRC, ProfileImage } from './icons'
+import { KIDS_ICON_SRC, ProfileImage } from './icons'
+import { NavDropdown } from './NavDropdown'
 import { ProfileMenu } from './ProfileMenu'
 import { SearchBox } from './SearchBox'
+import { useVisibleLinkCount } from './useVisibleLinkCount'
 
 // The logo lives in public/brand/logo.svg. Replace that file to change the brand.
 export const LOGO_SRC = '/brand/logo.svg'
@@ -28,12 +29,16 @@ function BellIcon() {
 }
 
 export function Header() {
-  const [browseOpen, setBrowseOpen] = useState(false)
+  const visibleCount = useVisibleLinkCount(NAV_LINKS.length)
+  const inlineLinks = NAV_LINKS.slice(0, visibleCount)
+  const overflowLinks = NAV_LINKS.slice(visibleCount)
+  // With nothing inline the single menu stands in for the whole navigation
+  const collapsedCompletely = visibleCount === 0
 
   return (
     <header className="fixed inset-x-0 top-0 z-30 bg-black">
       <div className="flex items-center justify-between gap-4 px-4 py-3 sm:px-8 sm:py-4 lg:px-[4%] lg:py-5">
-        <div className="flex min-w-0 items-center gap-4 lg:gap-8 lg:overflow-hidden">
+        <div className="flex min-w-0 items-center gap-4 lg:gap-8">
           <h1 className="flex shrink-0 items-center">
             <Link to="/">
               <img
@@ -46,32 +51,16 @@ export function Header() {
             </Link>
           </h1>
 
-          <button
-            type="button"
-            aria-expanded={browseOpen}
-            aria-controls="main-navigation"
-            onClick={() => setBrowseOpen((open) => !open)}
-            className="flex items-center gap-2 text-sm font-medium text-white lg:hidden"
-          >
-            Gözat
-            <CaretIcon className={browseOpen ? 'rotate-180' : ''} />
-          </button>
-
-          <nav
-            id="main-navigation"
-            aria-label="Ana gezinme"
-            className={`${browseOpen ? 'flex' : 'hidden'} absolute inset-x-0 top-full flex-col bg-black/95 py-2 lg:static lg:flex lg:flex-row lg:items-center lg:gap-1 lg:bg-transparent lg:py-0`}
-          >
-            {NAV_LINKS.map(({ label, href }) => (
+          <nav aria-label="Ana gezinme" className="flex items-center gap-1">
+            {inlineLinks.map(({ label, href }) => (
               <NavLink
                 key={href}
                 to={href}
                 end={href === '/'}
-                onClick={() => setBrowseOpen(false)}
                 className={({ isActive }) =>
-                  `px-4 py-2.5 text-[15px] transition-colors lg:rounded-full lg:py-2 lg:text-base ${
+                  `whitespace-nowrap rounded-full px-4 py-2 text-base transition-colors ${
                     isActive
-                      ? 'font-semibold text-white lg:bg-neutral-700'
+                      ? 'bg-neutral-700 font-semibold text-white'
                       : 'text-neutral-300 hover:text-neutral-100'
                   }`
                 }
@@ -79,6 +68,13 @@ export function Header() {
                 {label}
               </NavLink>
             ))}
+            {overflowLinks.length > 0 && (
+              <NavDropdown
+                label={collapsedCompletely ? 'Göz at' : 'Daha Fazla'}
+                links={overflowLinks}
+                pill={collapsedCompletely}
+              />
+            )}
           </nav>
         </div>
 
