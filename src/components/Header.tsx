@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router'
+import { CaretIcon } from './icons'
+import { ProfileMenu } from './ProfileMenu'
 import { SearchBox } from './SearchBox'
 
 // The logo lives in public/brand/logo.svg. Replace that file to change the brand.
@@ -22,25 +24,6 @@ function BellIcon() {
       <path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4z" />
       <path d="M10 21a2 2 0 0 0 4 0" />
     </svg>
-  )
-}
-
-function CaretIcon({ className = '' }: { className?: string }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 10 6" fill="currentColor" className={`w-2.5 ${className}`}>
-      <path d="M0 0h10L5 6z" />
-    </svg>
-  )
-}
-
-function Avatar() {
-  return (
-    <span aria-hidden="true" className="grid size-8 place-items-center rounded bg-emerald-400 sm:size-10">
-      <svg viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.4" strokeLinecap="round" className="size-6">
-        <path d="M8 9v2M16 9v2" />
-        <path d="M7 15c1.5 2 3.2 3 5 3s3.5-1 5-3" />
-      </svg>
-    </span>
   )
 }
 
@@ -108,15 +91,7 @@ export function Header() {
             <span aria-hidden="true" className="size-6 rounded-sm bg-gradient-to-br from-fuchsia-500 via-violet-500 to-sky-400" />
             Çocuk
           </Link>
-          <button
-            type="button"
-            aria-label="Hesap menüsü"
-            aria-haspopup="menu"
-            className="flex items-center gap-2"
-          >
-            <Avatar />
-            <CaretIcon />
-          </button>
+          <ProfileMenu />
         </div>
       </div>
     </header>

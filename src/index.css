@@ -6,3 +6,20 @@
     @apply bg-neutral-950 text-neutral-100 antialiased;
   }
 }
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@layer utilities {
+  .animate-menu-in {
+    animation: menu-in 150ms ease-out;
+  }
+}
