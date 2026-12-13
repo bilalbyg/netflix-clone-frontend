@@ -9,6 +9,7 @@ import { useVisibleLinkCount } from './useVisibleLinkCount'
 export const LOGO_SRC = '/brand/logo.svg'
 
 // The pages behind these routes do not exist yet. NavLink already highlights the active one from the url.
+// TODO add translation for this items
 const NAV_LINKS = [
   { label: 'Ana Sayfa', href: '/' },
   { label: 'Diziler', href: '/series' },
@@ -21,7 +22,7 @@ const NAV_LINKS = [
 
 function BellIcon() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" className="size-6 sm:size-7">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" className="size-7">
       <path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4z" />
       <path d="M10 21a2 2 0 0 0 4 0" />
     </svg>
@@ -37,8 +38,8 @@ export function Header() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-30 bg-black">
-      <div className="flex items-center justify-between gap-4 px-4 py-3 sm:px-8 sm:py-4 lg:px-[4%] lg:py-5">
-        <div className="flex min-w-0 items-center gap-4 lg:gap-8">
+      <div className="flex items-center justify-between gap-4 px-12 py-5">
+        <div className="flex shrink-0 items-center gap-8">
           <h1 className="flex shrink-0 items-center">
             <Link to="/">
               <img
@@ -46,7 +47,7 @@ export function Header() {
                 alt="Netflix Clone"
                 width={370}
                 height={100}
-                className="h-4 w-auto sm:h-5 lg:h-6"
+                className="h-5 w-auto"
               />
             </Link>
           </h1>
@@ -78,13 +79,13 @@ export function Header() {
           </nav>
         </div>
 
-        <div className="flex shrink-0 items-center gap-3 text-white sm:gap-5">
+        <div className="flex shrink-0 items-center gap-5 text-white">
           <SearchBox />
           <button type="button" aria-label="Bildirimler" className="transition hover:text-neutral-300">
             <BellIcon />
           </button>
-          <Link to="/kids" className="hidden items-center gap-2 text-sm sm:flex">
-            <ProfileImage src={KIDS_ICON_SRC} className="size-6" />
+          <Link to="/kids" className="flex items-center gap-2 text-sm">
+            <ProfileImage src={KIDS_ICON_SRC} className="size-8" />
             Çocuk
           </Link>
           <ProfileMenu />

@@ -54,7 +54,7 @@ export function ProfileMenu() {
         onClick={toggle}
         className="flex items-center gap-2 text-white"
       >
-        <ProfileImage src={AVATAR_SRC} className="size-8 sm:size-10" />
+        <ProfileImage src={AVATAR_SRC} className="size-8" />
         <CaretIcon className={open ? 'rotate-180' : ''} />
       </button>
 
@@ -63,7 +63,7 @@ export function ProfileMenu() {
           id={menuId}
           role="menu"
           aria-label="Profiller ve hesap"
-          className="animate-menu-in absolute right-0 top-full z-50 mt-3 w-72 overflow-hidden rounded-md border border-white/10 bg-neutral-900/95 py-2 shadow-2xl backdrop-blur sm:w-80"
+          className="animate-menu-in absolute right-0 top-full z-50 mt-3 w-80 overflow-hidden rounded-md border border-white/10 bg-neutral-900/95 py-2 shadow-2xl backdrop-blur"
         >
           <MenuLink to="/profiles/1" onChoose={close}>
             <ProfileTile className="bg-sky-500" />

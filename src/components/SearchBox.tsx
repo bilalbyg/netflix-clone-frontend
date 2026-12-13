@@ -11,7 +11,7 @@ function SearchIcon() {
       stroke="currentColor"
       strokeWidth="2.2"
       strokeLinecap="round"
-      className="size-6 sm:size-7"
+      className="size-7"
     >
       <circle cx="10.5" cy="10.5" r="7" />
       <path d="M16 16l5.5 5.5" />
@@ -49,14 +49,14 @@ export function SearchBox() {
     // The slot keeps the size of the icon. The form is layered on top of it (absolute, z-50)
     // and anchored at the right edge, so growing never pushes the neighbouring buttons.
     // On phones it is not anchored to the slot but spans the whole header while open.
-    <div className="size-8 shrink-0 sm:relative sm:size-9">
+    <div className="relative size-9 shrink-0">
       <form
         role="search"
         onSubmit={(event) => event.preventDefault()}
-        className={`z-50 flex items-center overflow-hidden rounded-full border transition-all duration-300 ease-out sm:absolute sm:top-0 sm:right-0 ${
+        className={`z-50 flex items-center overflow-hidden rounded-full border transition-all duration-300 ease-out absolute top-0 right-0 ${
           open
-            ? 'w-44 border-white bg-black sm:w-72 lg:w-[clamp(18rem,30vw,34rem)] max-sm:absolute max-sm:inset-x-3 max-sm:top-1/2 max-sm:w-auto max-sm:-translate-y-1/2'
-            : 'w-8 border-transparent bg-transparent sm:w-9'
+            ? 'w-72 border-white bg-black'
+            : 'w-9 border-transparent bg-transparent'
         }`}
       >
       <button
@@ -67,7 +67,7 @@ export function SearchBox() {
         // Keeps focus in the field so a click on the icon does not trigger the blur handler first.
         onMouseDown={(event) => event.preventDefault()}
         onClick={handleButtonClick}
-        className="grid size-8 shrink-0 place-items-center text-white transition hover:text-neutral-300 sm:size-9"
+        className="grid size-9 shrink-0 place-items-center text-white transition hover:text-neutral-300"
       >
         <SearchIcon />
       </button>

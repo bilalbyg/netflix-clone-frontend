@@ -104,8 +104,8 @@ describe('SearchBox', () => {
 
     // Then: the slot reserves the space of the icon only, the field is layered on top of it
     expect(slot.className).toBe(slotClassesWhenClosed)
-    expect(slot).toHaveClass('sm:relative', 'size-8')
-    expect(form).toHaveClass('sm:absolute', 'sm:right-0', 'z-50')
+    expect(slot).toHaveClass('relative', 'size-9')
+    expect(form).toHaveClass('absolute', 'right-0', 'z-50')
     expect(form).toHaveClass('bg-black')
   })
 })
