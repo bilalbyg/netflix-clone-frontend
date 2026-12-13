@@ -1,6 +1,15 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { Link } from 'react-router'
-import { CaretIcon, HelpIcon, PencilIcon, PersonIcon, TransferIcon } from './icons'
+import {
+  AVATAR_SRC,
+  CaretIcon,
+  HelpIcon,
+  KIDS_ICON_SRC,
+  PencilIcon,
+  PersonIcon,
+  ProfileImage,
+  TransferIcon,
+} from './icons'
 
 const ITEM_CLASS =
   'flex w-full items-center gap-4 px-4 py-3 text-left text-base text-white outline-none transition-colors hover:bg-white/10 focus-visible:bg-white/10'
@@ -81,7 +90,7 @@ export function ProfileMenu() {
         onClick={() => setOpen((value) => !value)}
         className="flex items-center gap-2 text-white"
       >
-        <ProfileTile className="size-8 bg-emerald-400 sm:size-10" />
+        <ProfileImage src={AVATAR_SRC} className="size-8 sm:size-10" />
         <CaretIcon className={open ? 'rotate-180' : ''} />
       </button>
 
@@ -97,7 +106,7 @@ export function ProfileMenu() {
             Profil 1
           </MenuLink>
           <MenuLink to="/kids" onChoose={close}>
-            <span aria-hidden="true" className="size-9 shrink-0 rounded bg-gradient-to-br from-fuchsia-500 via-violet-500 to-sky-400" />
+            <ProfileImage src={KIDS_ICON_SRC} className="size-9" />
             Çocuk
           </MenuLink>
           <MenuLink to="/profiles/manage" onChoose={close}>

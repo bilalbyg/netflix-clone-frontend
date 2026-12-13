@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router'
-import { CaretIcon } from './icons'
+import { CaretIcon, KIDS_ICON_SRC, ProfileImage } from './icons'
 import { ProfileMenu } from './ProfileMenu'
 import { SearchBox } from './SearchBox'
 
@@ -88,7 +88,7 @@ export function Header() {
             <BellIcon />
           </button>
           <Link to="/kids" className="hidden items-center gap-2 text-sm sm:flex">
-            <span aria-hidden="true" className="size-6 rounded-sm bg-gradient-to-br from-fuchsia-500 via-violet-500 to-sky-400" />
+            <ProfileImage src={KIDS_ICON_SRC} className="size-6" />
             Çocuk
           </Link>
           <ProfileMenu />

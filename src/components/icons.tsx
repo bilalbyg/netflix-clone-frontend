@@ -1,5 +1,13 @@
 import type { ReactNode } from 'react'
 
+// Image files live in public/brand. Replace them to change the artwork.
+export const KIDS_ICON_SRC = '/brand/kids.png'
+export const AVATAR_SRC = '/brand/avatar.png'
+
+export function ProfileImage({ src, className }: { src: string; className: string }) {
+  return <img src={src} alt="" width={64} height={64} className={`shrink-0 rounded ${className}`} />
+}
+
 export function CaretIcon({ className = '' }: { className?: string }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 10 6" fill="currentColor" className={`w-2.5 transition-transform duration-200 ${className}`}>
