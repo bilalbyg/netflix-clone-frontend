@@ -29,6 +29,10 @@ Run from this directory. Node 22 or newer is required.
 - Styling uses Tailwind classes only. The mobile app will use the same class names through NativeWind.
 - The project uses TypeScript 7. `openapi-typescript` needs TypeScript 5, so `gen:api` runs it through `npx` with its own TypeScript. Do not add it to the dependencies.
 
+## Commit gate
+
+Do not run `git commit` or `git push` until the user says so. When asked to "prepare the commit", run the `mattpocock-skills:code-review` skill first, then write the commit messages and descriptions and wait for approval. Details are in `AGENT.md`.
+
 ## Before you finish a step
 
 1. `npm test`, `npm run build` and `npm run lint` all pass.
