@@ -267,4 +267,20 @@ describe('Header responsive navigation', () => {
       expect(screen.getByRole('link', { name: label })).toHaveClass('whitespace-nowrap')
     }
   })
+
+  it('should keep every size fixed instead of scaling with the screen width', async () => {
+    // Given
+    const user = userEvent.setup()
+    installViewport(712)
+    renderHeader()
+
+    // When: the search field is opened too, because it has its own classes
+    await user.click(screen.getByRole('button', { name: 'Ara' }))
+
+    // Then: no class of the header, search box or profile menu depends on a breakpoint
+    const responsive = Array.from(document.querySelectorAll('header, header *'))
+      .map((element) => element.getAttribute('class') ?? '')
+      .filter((classes) => /(^|\s)(max-)?(sm|md|lg|xl|2xl):/.test(classes))
+    expect(responsive).toEqual([])
+  })
 })
