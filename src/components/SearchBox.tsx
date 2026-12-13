@@ -46,15 +46,19 @@ export function SearchBox() {
   }
 
   return (
-    <form
-      role="search"
-      onSubmit={(event) => event.preventDefault()}
-      className={`flex items-center overflow-hidden rounded-full border transition-all duration-300 ease-out ${
-        open
-          ? 'w-44 border-white bg-black/80 sm:w-72 lg:w-[clamp(18rem,30vw,34rem)] max-sm:absolute max-sm:inset-x-3 max-sm:top-1/2 max-sm:z-10 max-sm:w-auto max-sm:-translate-y-1/2'
-          : 'w-8 border-transparent bg-transparent sm:w-9'
-      }`}
-    >
+    // The slot keeps the size of the icon. The form is layered on top of it (absolute, z-50)
+    // and anchored at the right edge, so growing never pushes the neighbouring buttons.
+    // On phones it is not anchored to the slot but spans the whole header while open.
+    <div className="size-8 shrink-0 sm:relative sm:size-9">
+      <form
+        role="search"
+        onSubmit={(event) => event.preventDefault()}
+        className={`z-50 flex items-center overflow-hidden rounded-full border transition-all duration-300 ease-out sm:absolute sm:top-0 sm:right-0 ${
+          open
+            ? 'w-44 border-white bg-black sm:w-72 lg:w-[clamp(18rem,30vw,34rem)] max-sm:absolute max-sm:inset-x-3 max-sm:top-1/2 max-sm:w-auto max-sm:-translate-y-1/2'
+            : 'w-8 border-transparent bg-transparent sm:w-9'
+        }`}
+      >
       <button
         type="button"
         aria-label="Ara"
@@ -87,6 +91,7 @@ export function SearchBox() {
           open ? 'opacity-100' : 'pointer-events-none opacity-0'
         }`}
       />
-    </form>
+      </form>
+    </div>
   )
 }
