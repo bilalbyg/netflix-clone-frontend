@@ -90,4 +90,22 @@ describe('SearchBox', () => {
     // Then
     expect(screen.getByRole('searchbox')).toHaveValue('')
   })
+
+  it('should float above its neighbours and keep its slot size so they are not pushed', async () => {
+    // Given
+    const user = userEvent.setup()
+    render(<SearchBox />)
+    const form = screen.getByRole('search')
+    const slot = form.parentElement as HTMLElement
+    const slotClassesWhenClosed = slot.className
+
+    // When
+    await user.click(screen.getByRole('button', { name: 'Ara' }))
+
+    // Then: the slot reserves the space of the icon only, the field is layered on top of it
+    expect(slot.className).toBe(slotClassesWhenClosed)
+    expect(slot).toHaveClass('sm:relative', 'size-8')
+    expect(form).toHaveClass('sm:absolute', 'sm:right-0', 'z-50')
+    expect(form).toHaveClass('bg-black')
+  })
 })
