@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { useId, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import {
   AVATAR_SRC,
@@ -10,6 +10,7 @@ import {
   ProfileImage,
   TransferIcon,
 } from './icons'
+import { useDropdown } from './useDropdown'
 
 const ITEM_CLASS =
   'flex w-full items-center gap-4 px-4 py-3 text-left text-base text-white outline-none transition-colors hover:bg-white/10 focus-visible:bg-white/10'
@@ -38,48 +39,11 @@ function MenuLink({ to, onChoose, children }: { to: string; onChoose: () => void
  * placeholders until profiles exist in the backend (step 4).
  */
 export function ProfileMenu() {
-  const [open, setOpen] = useState(false)
-  const rootRef = useRef<HTMLDivElement>(null)
-  const toggleRef = useRef<HTMLButtonElement>(null)
+  const { open, rootRef, toggleRef, onKeyDown, toggle, close } = useDropdown('[role="menuitem"]')
   const menuId = useId()
 
-  const items = () =>
-    Array.from(rootRef.current?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? [])
-
-  useEffect(() => {
-    if (!open) return
-    items()[0]?.focus()
-
-    function closeOnOutsideClick(event: MouseEvent) {
-      if (!rootRef.current?.contains(event.target as Node)) setOpen(false)
-    }
-    document.addEventListener('mousedown', closeOnOutsideClick)
-    return () => document.removeEventListener('mousedown', closeOnOutsideClick)
-  }, [open])
-
-  function handleKeyDown(event: KeyboardEvent) {
-    if (!open) return
-    if (event.key === 'Escape') {
-      setOpen(false)
-      toggleRef.current?.focus()
-      return
-    }
-    const all = items()
-    const index = all.indexOf(document.activeElement as HTMLElement)
-    const move = (next: number) => {
-      event.preventDefault()
-      all[(next + all.length) % all.length]?.focus()
-    }
-    if (event.key === 'ArrowDown') move(index + 1)
-    else if (event.key === 'ArrowUp') move(index - 1)
-    else if (event.key === 'Home') move(0)
-    else if (event.key === 'End') move(all.length - 1)
-  }
-
-  const close = () => setOpen(false)
-
   return (
-    <div ref={rootRef} onKeyDown={handleKeyDown} className="relative">
+    <div ref={rootRef} onKeyDown={onKeyDown} className="relative">
       <button
         ref={toggleRef}
         type="button"
@@ -87,7 +51,7 @@ export function ProfileMenu() {
         aria-haspopup="menu"
         aria-expanded={open}
         aria-controls={open ? menuId : undefined}
-        onClick={() => setOpen((value) => !value)}
+        onClick={toggle}
         className="flex items-center gap-2 text-white"
       >
         <ProfileImage src={AVATAR_SRC} className="size-8 sm:size-10" />
