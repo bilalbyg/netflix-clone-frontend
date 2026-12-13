@@ -128,4 +128,13 @@ describe('Header', () => {
     expect(screen.getByRole('link', { name: 'Ana Sayfa' })).not.toHaveAttribute('aria-current')
     expect(screen.getByRole('link', { name: 'Ana Sayfa' })).not.toHaveClass('lg:bg-neutral-700')
   })
+
+  it('should show the kids icon image in the kids link', () => {
+    // Given / When
+    renderHeader()
+
+    // Then
+    const icon = screen.getByRole('link', { name: 'Çocuk' }).querySelector('img')
+    expect(icon).toHaveAttribute('src', '/brand/kids.png')
+  })
 })

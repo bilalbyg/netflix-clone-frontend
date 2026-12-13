@@ -132,4 +132,26 @@ describe('ProfileMenu', () => {
     // Then: wraps around to the last item
     expect(screen.getByRole('menuitem', { name: 'Netflix oturumunu kapat' })).toHaveFocus()
   })
+
+  it('should show the avatar image on the toggle', () => {
+    // Given / When
+    renderMenu()
+
+    // Then
+    const avatar = screen.getByRole('button', { name: 'Hesap menüsü' }).querySelector('img')
+    expect(avatar).toHaveAttribute('src', '/brand/avatar.png')
+  })
+
+  it('should show the kids icon image on the kids item', async () => {
+    // Given
+    const user = userEvent.setup()
+    renderMenu()
+
+    // When
+    await user.click(screen.getByRole('button', { name: 'Hesap menüsü' }))
+
+    // Then
+    const icon = screen.getByRole('menuitem', { name: 'Çocuk' }).querySelector('img')
+    expect(icon).toHaveAttribute('src', '/brand/kids.png')
+  })
 })
