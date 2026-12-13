@@ -121,9 +121,20 @@ describe('Header', () => {
 })
 
 describe('Header responsive navigation', () => {
-  const FIRST_THREE = ['Ana Sayfa', 'Diziler', 'Filmler']
-  const NEXT_TWO = ['Oyunlar', 'Yeni ve Popüler']
-  const LAST_TWO = ["Benim Netflix'im", 'Dile Göre Göz Atın']
+  // Observed on the design reference while narrowing the window step by step:
+  // [screen width, links that stay inline]. Whatever does not fit moves into "Daha Fazla",
+  // and when not even one link fits everything collapses into the "Göz at" menu.
+  const STEPS: Array<[number, number]> = [
+    [1401, 7],
+    [1359, 6],
+    [1321, 5],
+    [1126, 4],
+    [985, 3],
+    [915, 3],
+    [870, 2],
+    [798, 1],
+    [712, 0],
+  ]
 
   // Links and menu buttons that are visible in the navigation bar itself, in order
   const inlineLabels = () =>
@@ -131,77 +142,78 @@ describe('Header responsive navigation', () => {
       screen.getByRole('navigation', { name: 'Ana gezinme' }).querySelectorAll('a, button'),
     ).map((element) => element.textContent?.trim())
 
-  it('should show every link inline on a very wide screen', () => {
+  const expectedFor = (inline: number) => {
+    if (inline === NAV_LINKS.length) return NAV_LINKS
+    if (inline === 0) return ['Göz at']
+    return [...NAV_LINKS.slice(0, inline), 'Daha Fazla']
+  }
+
+  it.each(STEPS)('should show the right entries at %i px wide (%i links inline)', (width, inline) => {
     // Given / When
-    installViewport(1600)
+    installViewport(width)
     renderHeader()
 
     // Then
-    expect(inlineLabels()).toEqual(NAV_LINKS)
-    expect(screen.queryByRole('button', { name: 'Daha Fazla' })).not.toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Göz at' })).not.toBeInTheDocument()
+    expect(inlineLabels()).toEqual(expectedFor(inline))
   })
 
-  it('should move the last two links into a more menu on a wide screen', async () => {
+  it.each(STEPS.filter(([, inline]) => inline < NAV_LINKS.length))(
+    'should list exactly the links that did not fit in the menu at %i px wide',
+    async (width, inline) => {
+      // Given
+      const user = userEvent.setup()
+      installViewport(width)
+      renderHeader()
+      const trigger = screen.getByRole('button', { name: inline === 0 ? 'Göz at' : 'Daha Fazla' })
+      expect(trigger).toHaveAttribute('aria-expanded', 'false')
+
+      // When
+      await user.click(trigger)
+
+      // Then
+      expect(trigger).toHaveAttribute('aria-expanded', 'true')
+      const panel = document.getElementById(trigger.getAttribute('aria-controls') as string)
+      const inMenu = within(panel as HTMLElement)
+        .getAllByRole('link')
+        .map((link) => link.textContent)
+      expect(inMenu).toEqual(NAV_LINKS.slice(inline))
+    },
+  )
+
+  it('should highlight the current page inside the browse menu', async () => {
     // Given
     const user = userEvent.setup()
-    installViewport(1400)
+    installViewport(712)
     renderHeader()
-    expect(inlineLabels()).toEqual([...FIRST_THREE, ...NEXT_TWO, 'Daha Fazla'])
-    const more = screen.getByRole('button', { name: 'Daha Fazla' })
-    expect(more).toHaveAttribute('aria-expanded', 'false')
 
     // When
-    await user.click(more)
+    await user.click(screen.getByRole('button', { name: 'Göz at' }))
 
     // Then
-    expect(more).toHaveAttribute('aria-expanded', 'true')
-    for (const label of LAST_TWO) {
-      expect(screen.getByRole('link', { name: label })).toBeInTheDocument()
-    }
-  })
-
-  it('should keep three links inline and four in the more menu on a medium screen', async () => {
-    // Given
-    const user = userEvent.setup()
-    installViewport(1200)
-    renderHeader()
-    expect(inlineLabels()).toEqual([...FIRST_THREE, 'Daha Fazla'])
-    expect(screen.queryByRole('link', { name: 'Oyunlar' })).not.toBeInTheDocument()
-
-    // When
-    await user.click(screen.getByRole('button', { name: 'Daha Fazla' }))
-
-    // Then
-    for (const label of [...NEXT_TWO, ...LAST_TWO]) {
-      expect(screen.getByRole('link', { name: label })).toBeInTheDocument()
-    }
-  })
-
-  it('should collapse everything into a single browse menu on a narrow screen', async () => {
-    // Given
-    const user = userEvent.setup()
-    installViewport(800)
-    renderHeader()
-    expect(inlineLabels()).toEqual(['Göz at'])
-    const browse = screen.getByRole('button', { name: 'Göz at' })
-    expect(browse).toHaveAttribute('aria-expanded', 'false')
-
-    // When
-    await user.click(browse)
-
-    // Then
-    expect(browse).toHaveAttribute('aria-expanded', 'true')
-    for (const label of NAV_LINKS) {
-      expect(screen.getByRole('link', { name: label })).toBeInTheDocument()
-    }
     expect(screen.getByRole('link', { name: 'Ana Sayfa' })).toHaveAttribute('aria-current', 'page')
+  })
+
+  it('should show the browse menu as a grey pill and the more menu as plain text', () => {
+    // Given / When
+    installViewport(712)
+    const { unmount } = renderHeader()
+
+    // Then
+    expect(screen.getByRole('button', { name: 'Göz at' })).toHaveClass('bg-neutral-700')
+    unmount()
+
+    // Given / When
+    installViewport(1126)
+    renderHeader()
+
+    // Then
+    expect(screen.getByRole('button', { name: 'Daha Fazla' })).not.toHaveClass('bg-neutral-700')
   })
 
   it('should close the browse menu on escape', async () => {
     // Given
     const user = userEvent.setup()
-    installViewport(800)
+    installViewport(712)
     renderHeader()
     await user.click(screen.getByRole('button', { name: 'Göz at' }))
 
@@ -216,7 +228,7 @@ describe('Header responsive navigation', () => {
   it('should navigate and close the menu when a link inside it is chosen', async () => {
     // Given
     const user = userEvent.setup()
-    installViewport(800)
+    installViewport(712)
     renderHeader()
     await user.click(screen.getByRole('button', { name: 'Göz at' }))
 
@@ -230,24 +242,24 @@ describe('Header responsive navigation', () => {
 
   it('should follow the screen width while the page is resized', () => {
     // Given
-    installViewport(1600)
+    installViewport(1401)
     renderHeader()
-    expect(inlineLabels()).toEqual(NAV_LINKS)
+    expect(inlineLabels()).toEqual(expectedFor(7))
 
-    // When / Then
-    setViewportWidth(1400)
-    expect(inlineLabels()).toEqual([...FIRST_THREE, ...NEXT_TWO, 'Daha Fazla'])
-    setViewportWidth(1200)
-    expect(inlineLabels()).toEqual([...FIRST_THREE, 'Daha Fazla'])
-    setViewportWidth(800)
-    expect(inlineLabels()).toEqual(['Göz at'])
-    setViewportWidth(1600)
-    expect(inlineLabels()).toEqual(NAV_LINKS)
+    // When / Then: narrowing walks through every step and widening walks back
+    for (const [width, inline] of STEPS.slice(1)) {
+      setViewportWidth(width)
+      expect(inlineLabels()).toEqual(expectedFor(inline))
+    }
+    for (const [width, inline] of [...STEPS].reverse()) {
+      setViewportWidth(width)
+      expect(inlineLabels()).toEqual(expectedFor(inline))
+    }
   })
 
   it('should never wrap a label onto two lines', () => {
     // Given / When
-    installViewport(1600)
+    installViewport(1401)
     renderHeader()
 
     // Then
