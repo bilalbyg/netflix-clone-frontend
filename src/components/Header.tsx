@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router'
+import { SearchBox } from './SearchBox'
 
 // The logo lives in public/brand/logo.svg. Replace that file to change the brand.
 export const LOGO_SRC = '/brand/logo.svg'
@@ -14,15 +15,6 @@ const NAV_LINKS = [
   { label: "Benim Netflix'im", href: '/my-list' },
   { label: 'Dile Göre Göz Atın', href: '/browse-by-language' },
 ]
-
-function SearchIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" className="size-6 sm:size-7">
-      <circle cx="10.5" cy="10.5" r="7" />
-      <path d="M16 16l5.5 5.5" />
-    </svg>
-  )
-}
 
 function BellIcon() {
   return (
@@ -58,7 +50,7 @@ export function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-30 bg-black">
       <div className="flex items-center justify-between gap-4 px-4 py-3 sm:px-8 sm:py-4 lg:px-[4%] lg:py-5">
-        <div className="flex items-center gap-4 lg:gap-8">
+        <div className="flex min-w-0 items-center gap-4 lg:gap-8 lg:overflow-hidden">
           <h1 className="flex shrink-0 items-center">
             <Link to="/">
               <img
@@ -107,10 +99,8 @@ export function Header() {
           </nav>
         </div>
 
-        <div className="flex items-center gap-3 text-white sm:gap-5">
-          <button type="button" aria-label="Ara" className="transition hover:text-neutral-300">
-            <SearchIcon />
-          </button>
+        <div className="flex shrink-0 items-center gap-3 text-white sm:gap-5">
+          <SearchBox />
           <button type="button" aria-label="Bildirimler" className="transition hover:text-neutral-300">
             <BellIcon />
           </button>
