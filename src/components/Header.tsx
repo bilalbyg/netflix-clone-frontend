@@ -1,9 +1,10 @@
 import { useState } from 'react'
+import { Link, NavLink } from 'react-router'
 
 // The logo lives in public/brand/logo.svg. Replace that file to change the brand.
 export const LOGO_SRC = '/brand/logo.svg'
 
-// Routes do not exist yet (React Router comes with the first pages), so these are placeholders.
+// The pages behind these routes do not exist yet. NavLink already highlights the active one from the url.
 const NAV_LINKS = [
   { label: 'Ana Sayfa', href: '/' },
   { label: 'Diziler', href: '/series' },
@@ -13,8 +14,6 @@ const NAV_LINKS = [
   { label: "Benim Netflix'im", href: '/my-list' },
   { label: 'Dile Göre Göz Atın', href: '/browse-by-language' },
 ]
-
-const CURRENT_HREF = '/'
 
 function SearchIcon() {
   return (
@@ -61,7 +60,7 @@ export function Header() {
       <div className="flex items-center justify-between gap-4 px-4 py-3 sm:px-8 sm:py-4 lg:px-[4%] lg:py-5">
         <div className="flex items-center gap-4 lg:gap-8">
           <h1 className="flex shrink-0 items-center">
-            <a href="/">
+            <Link to="/">
               <img
                 src={LOGO_SRC}
                 alt="Netflix Clone"
@@ -69,7 +68,7 @@ export function Header() {
                 height={100}
                 className="h-4 w-auto sm:h-5 lg:h-6"
               />
-            </a>
+            </Link>
           </h1>
 
           <button
@@ -88,23 +87,23 @@ export function Header() {
             aria-label="Ana gezinme"
             className={`${browseOpen ? 'flex' : 'hidden'} absolute inset-x-0 top-full flex-col bg-black/95 py-2 lg:static lg:flex lg:flex-row lg:items-center lg:gap-1 lg:bg-transparent lg:py-0`}
           >
-            {NAV_LINKS.map(({ label, href }) => {
-              const current = href === CURRENT_HREF
-              return (
-                <a
-                  key={href}
-                  href={href}
-                  aria-current={current ? 'page' : undefined}
-                  className={`px-4 py-2.5 text-[15px] transition-colors lg:rounded-full lg:py-2 lg:text-base ${
-                    current
+            {NAV_LINKS.map(({ label, href }) => (
+              <NavLink
+                key={href}
+                to={href}
+                end={href === '/'}
+                onClick={() => setBrowseOpen(false)}
+                className={({ isActive }) =>
+                  `px-4 py-2.5 text-[15px] transition-colors lg:rounded-full lg:py-2 lg:text-base ${
+                    isActive
                       ? 'font-semibold text-white lg:bg-neutral-700'
                       : 'text-neutral-300 hover:text-neutral-100'
-                  }`}
-                >
-                  {label}
-                </a>
-              )
-            })}
+                  }`
+                }
+              >
+                {label}
+              </NavLink>
+            ))}
           </nav>
         </div>
 
@@ -115,10 +114,10 @@ export function Header() {
           <button type="button" aria-label="Bildirimler" className="transition hover:text-neutral-300">
             <BellIcon />
           </button>
-          <a href="/kids" className="hidden items-center gap-2 text-sm sm:flex">
+          <Link to="/kids" className="hidden items-center gap-2 text-sm sm:flex">
             <span aria-hidden="true" className="size-6 rounded-sm bg-gradient-to-br from-fuchsia-500 via-violet-500 to-sky-400" />
             Çocuk
-          </a>
+          </Link>
           <button
             type="button"
             aria-label="Hesap menüsü"
