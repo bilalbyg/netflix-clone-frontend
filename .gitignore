@@ -22,3 +22,23 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Planning notes (local)
+TODO.md
+FIXME.md
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Build / test output
+*.tsbuildinfo
+coverage
+playwright-report
+test-results
+.vite
+.eslintcache
+
+# OS
+Thumbs.db
