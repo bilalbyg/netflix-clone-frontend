@@ -1,3 +1,4 @@
+import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { ContentRows } from './features/browse/ContentRows'
 import { FeaturedBanner } from './features/browse/FeaturedBanner'
@@ -10,6 +11,7 @@ export default function App() {
         <FeaturedBanner />
         <ContentRows />
       </main>
+      <Footer />
     </div>
   )
 }
