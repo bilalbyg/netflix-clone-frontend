@@ -3,10 +3,87 @@
  * Do not make direct changes to the file.
  */
 
-export type paths = Record<string, never>;
+export interface paths {
+    "/api/v1/catalog/rows": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["rows"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/catalog/featured": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["featured"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+}
 export type webhooks = Record<string, never>;
 export interface components {
-    schemas: never;
+    schemas: {
+        HomeRowResponse: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            /** @enum {string} */
+            layout: "STANDARD" | "TOP_TEN" | "CONTINUE_WATCHING" | "EPISODE";
+            items: components["schemas"]["Item"][];
+        };
+        Item: {
+            /** Format: uuid */
+            id: string;
+            /** @enum {string} */
+            type: "MOVIE" | "SERIES";
+            title: string;
+            imageUrl?: string;
+            top10: boolean;
+            /** @enum {string} */
+            badge?: "NEW" | "NEW_SEASON_SOON" | "LAST_CHANCE" | "NEW_EPISODE";
+            genre: string;
+            maturityRating: string;
+            episodeTitle?: string;
+            /** Format: int32 */
+            durationMinutes?: number;
+            /** Format: int32 */
+            progressPercent?: number;
+        };
+        FeaturedContentResponse: {
+            /** Format: uuid */
+            id: string;
+            /** @enum {string} */
+            type: "MOVIE" | "SERIES";
+            title: string;
+            description: string;
+            genre: string;
+            /** Format: int32 */
+            releaseYear: number;
+            maturityRating: string;
+            /** Format: int32 */
+            seasonCount?: number;
+            imageUrl?: string;
+            attribution: string;
+            attributionUrl: string;
+        };
+    };
     responses: never;
     parameters: never;
     requestBodies: never;
@@ -14,4 +91,45 @@ export interface components {
     pathItems: never;
 }
 export type $defs = Record<string, never>;
-export type operations = Record<string, never>;
+export interface operations {
+    rows: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["HomeRowResponse"][];
+                };
+            };
+        };
+    };
+    featured: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["FeaturedContentResponse"];
+                };
+            };
+        };
+    };
+}
