@@ -1,10 +1,21 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { ContentCard } from './ContentCard'
+import { ContinueWatchingCard } from './ContinueWatchingCard'
+import { EpisodeCard } from './EpisodeCard'
+import { TopTenCard } from './TopTenCard'
 import { useHomeRows, type HomeRow } from './useHomeRows'
+
+const CARDS = {
+  STANDARD: ContentCard,
+  TOP_TEN: TopTenCard,
+  CONTINUE_WATCHING: ContinueWatchingCard,
+  EPISODE: EpisodeCard,
+}
 
 // TODO mobile: the arrows only appear on hover, so they are invisible on touch screens.
 function ContentRow({ row }: { row: HomeRow }) {
   const headingId = useId()
+  const Card = CARDS[row.layout]
   const list = useRef<HTMLUListElement>(null)
   const [canScroll, setCanScroll] = useState({ back: false, forward: false })
 
@@ -32,7 +43,7 @@ function ContentRow({ row }: { row: HomeRow }) {
       <div className="relative">
         <ul ref={list} onScroll={updateCanScroll} className="flex snap-x gap-3 overflow-x-auto [scrollbar-width:none]">
           {row.items.map((item, index) => (
-            <ContentCard key={item.id} item={item} index={index} />
+            <Card key={item.id} item={item} index={index} />
           ))}
         </ul>
         {([-1, 1] as const)

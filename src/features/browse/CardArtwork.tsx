@@ -10,10 +10,10 @@ const PLACEHOLDERS = [
   'from-teal-600 to-blue-950',
 ]
 
-type CardArtworkProps = { item: HomeRowItem; index: number }
+type CardArtworkProps = { item: HomeRowItem; index: number; showTop10?: boolean }
 
 /** Picture, title and badges of a card. It fills its parent, which must be positioned. */
-export function CardArtwork({ item, index }: CardArtworkProps) {
+export function CardArtwork({ item, index, showTop10 = true }: CardArtworkProps) {
   return (
     <>
       {item.imageUrl ? (
@@ -24,7 +24,7 @@ export function CardArtwork({ item, index }: CardArtworkProps) {
       <p className="absolute inset-x-3 top-1/2 -translate-y-1/2 text-center text-xl font-extrabold drop-shadow-lg">
         {item.title}
       </p>
-      {item.top10 && (
+      {showTop10 && item.top10 && (
         <span
           role="img"
           aria-label="Top 10"
@@ -41,6 +41,11 @@ export function CardArtwork({ item, index }: CardArtworkProps) {
             <span className="rounded-t bg-red-600 px-2 py-0.5">Yeni Eklendi</span>
           ) : item.badge === 'LAST_CHANCE' ? (
             <span className="rounded-t bg-red-600 px-2 py-0.5">İzlemek İçin Son Şans</span>
+          ) : item.badge === 'NEW_EPISODE' ? (
+            <>
+              <span className="rounded-tl bg-red-600 px-2 py-0.5">Yeni Bölüm</span>
+              <span className="rounded-tr bg-white px-2 py-0.5 text-black">Şimdi İzle</span>
+            </>
           ) : (
             <>
               <span className="rounded-tl bg-red-600 px-2 py-0.5">Yeni Sezon</span>
