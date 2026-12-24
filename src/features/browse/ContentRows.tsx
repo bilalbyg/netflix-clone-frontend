@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { ContentCard } from './ContentCard'
 import { ContinueWatchingCard } from './ContinueWatchingCard'
 import { EpisodeCard } from './EpisodeCard'
@@ -14,6 +15,7 @@ const CARDS = {
 
 // TODO mobile: the arrows only appear on hover, so they are invisible on touch screens.
 function ContentRow({ row }: { row: HomeRow }) {
+  const { t } = useTranslation()
   const headingId = useId()
   const Card = CARDS[row.layout]
   const list = useRef<HTMLUListElement>(null)
@@ -52,7 +54,7 @@ function ContentRow({ row }: { row: HomeRow }) {
           <button
             key={direction}
             type="button"
-            aria-label={direction === 1 ? `${row.title}: sonraki` : `${row.title}: önceki`}
+            aria-label={t(direction === 1 ? 'browse.ContentRows.next' : 'browse.ContentRows.previous', { title: row.title })}
             onClick={() => scrollByPage(direction)}
             className={`absolute inset-y-0 my-auto h-16 w-9 rounded bg-black/70 text-3xl opacity-0 transition-opacity focus-visible:opacity-100 group-hover:opacity-100 ${
               direction === 1 ? 'right-0' : 'left-0'
@@ -67,12 +69,13 @@ function ContentRow({ row }: { row: HomeRow }) {
 }
 
 export function ContentRows() {
+  const { t } = useTranslation()
   const { data, isError } = useHomeRows()
 
   if (isError) {
     return (
       <p role="alert" className="mt-10 text-neutral-400">
-        Listeler yüklenemedi.
+        {t('browse.ContentRows.loadError')}
       </p>
     )
   }

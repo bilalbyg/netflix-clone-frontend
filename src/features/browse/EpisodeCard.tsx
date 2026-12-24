@@ -1,13 +1,16 @@
+import { useTranslation } from 'react-i18next'
 import { CardArtwork } from './CardArtwork'
 import { CARD_WIDTH } from './cardSize'
 import type { HomeRowItem } from './useHomeRows'
 
-function formatDuration(minutes: number) {
-  const hours = Math.floor(minutes / 60)
-  return hours > 0 ? `${hours} sa. ${minutes % 60} dk.` : `${minutes} dk.`
-}
-
 export function EpisodeCard({ item, index }: { item: HomeRowItem; index: number }) {
+  const { t } = useTranslation()
+  const formatDuration = (minutes: number) => {
+    const hours = Math.floor(minutes / 60)
+    return hours > 0
+      ? t('browse.EpisodeCard.hoursMinutes', { hours, minutes: minutes % 60 })
+      : t('browse.EpisodeCard.minutes', { minutes })
+  }
   return (
     <li className={CARD_WIDTH}>
       <div className="relative aspect-video overflow-hidden rounded-lg">

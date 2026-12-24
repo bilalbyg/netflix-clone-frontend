@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import type { HomeRowItem } from './useHomeRows'
 
 // Shown behind titles that have no artwork yet.
@@ -14,6 +15,8 @@ type CardArtworkProps = { item: HomeRowItem; index: number; showTop10?: boolean 
 
 /** Picture, title and badges of a card. It fills its parent, which must be positioned. */
 export function CardArtwork({ item, index, showTop10 = true }: CardArtworkProps) {
+  const { t } = useTranslation()
+
   return (
     <>
       {item.imageUrl ? (
@@ -38,18 +41,18 @@ export function CardArtwork({ item, index, showTop10 = true }: CardArtworkProps)
       {item.badge && (
         <p className="absolute inset-x-0 bottom-0 flex flex-wrap justify-center whitespace-nowrap text-xs font-bold">
           {item.badge === 'NEW' ? (
-            <span className="rounded-t bg-red-600 px-2 py-0.5">Yeni Eklendi</span>
+            <span className="rounded-t bg-red-600 px-2 py-0.5">{t('browse.CardArtwork.new')}</span>
           ) : item.badge === 'LAST_CHANCE' ? (
-            <span className="rounded-t bg-red-600 px-2 py-0.5">İzlemek İçin Son Şans</span>
+            <span className="rounded-t bg-red-600 px-2 py-0.5">{t('browse.CardArtwork.lastChance')}</span>
           ) : item.badge === 'NEW_EPISODE' ? (
             <>
-              <span className="rounded-tl bg-red-600 px-2 py-0.5">Yeni Bölüm</span>
-              <span className="rounded-tr bg-white px-2 py-0.5 text-black">Şimdi İzle</span>
+              <span className="rounded-tl bg-red-600 px-2 py-0.5">{t('browse.CardArtwork.newEpisode')}</span>
+              <span className="rounded-tr bg-white px-2 py-0.5 text-black">{t('browse.CardArtwork.watchNow')}</span>
             </>
           ) : (
             <>
-              <span className="rounded-tl bg-red-600 px-2 py-0.5">Yeni Sezon</span>
-              <span className="rounded-tr bg-white px-2 py-0.5 text-black">Çok Yakında</span>
+              <span className="rounded-tl bg-red-600 px-2 py-0.5">{t('browse.CardArtwork.newSeason')}</span>
+              <span className="rounded-tr bg-white px-2 py-0.5 text-black">{t('browse.CardArtwork.comingSoon')}</span>
             </>
           )}
         </p>
