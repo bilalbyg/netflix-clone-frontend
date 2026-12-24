@@ -5,6 +5,8 @@
 - **Yönlendirme:** React Router.
 - **Video:** hls.js ile HLS master playlist oynatılır.
 - **Stil:** Tailwind CSS v4.
+- **İçerik dili:** katalog istekleri seçili dili `Accept-Language` ile gönderir; dil sorgu anahtarının parçasıdır.
+- **Çeviri:** i18next; `src/i18n/` altında kurulum ve `locales/{tr,en,fr}.json` ([ADR 0003](decisions/0003-i18next.md)).
 - **Testler:** Vitest + React Testing Library; API taklidi MSW ile; uçtan uca testler Playwright ile (v1 adım 10).
 - **Geliştirme ortamı:** Vite dev server `/api` isteklerini `http://localhost:8080`'e yönlendirir; CORS ayarına gerek kalmaz.
 

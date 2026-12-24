@@ -5,6 +5,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/), sürümler: [SemVer](ht
 ## [Yayınlanmadı]
 
 ### Eklendi
+- i18n altyapısı: Türkçe, İngilizce, Fransızca; tarayıcı dili algılama ve seçimin hatırlanması (ADR 0003). Header, menüler, arama ve altlık metinleri üç dilde; banner, sıralar ve kart metinleri de üç dilde. Katalog içeriği seçili dilde istenir.
 - Proje iskeleti: React 19, TypeScript 7, Vite 8, Tailwind CSS 4, TanStack Query, React Router, hls.js.
 - Test altyapısı: Vitest, React Testing Library, MSW.
 - OpenAPI'den tip üretimi için `gen:api` komutu.
