@@ -1,5 +1,6 @@
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
+import LanguageSwitcher from './components/LanguageSwitcher'
 import { ContentRows } from './features/browse/ContentRows'
 import { FeaturedBanner } from './features/browse/FeaturedBanner'
 
@@ -12,6 +13,8 @@ export default function App() {
         <ContentRows />
       </main>
       <Footer />
+      {/* TODO temporary language popup, remove once a permanent language picker exists */}
+      <LanguageSwitcher />
     </div>
   )
 }
