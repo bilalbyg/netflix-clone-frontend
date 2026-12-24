@@ -1,6 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-
-const PLACEHOLDER = 'İçerik, kişi, tür'
+import { useTranslation } from 'react-i18next'
 
 function SearchIcon() {
   return (
@@ -25,6 +24,8 @@ function SearchIcon() {
  * The search itself is not wired yet: the search page comes in v4.
  */
 export function SearchBox() {
+  const { t } = useTranslation()
+  const placeholder = t('components.SearchBox.placeholder')
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   const inputRef = useRef<HTMLInputElement>(null)
@@ -61,7 +62,7 @@ export function SearchBox() {
       >
       <button
         type="button"
-        aria-label="Ara"
+        aria-label={t('components.SearchBox.button')}
         aria-expanded={open}
         aria-controls={inputId}
         // Keeps focus in the field so a click on the icon does not trigger the blur handler first.
@@ -75,10 +76,10 @@ export function SearchBox() {
         ref={inputRef}
         id={inputId}
         type="search"
-        aria-label={PLACEHOLDER}
+        aria-label={placeholder}
         aria-hidden={!open}
         tabIndex={open ? 0 : -1}
-        placeholder={PLACEHOLDER}
+        placeholder={placeholder}
         value={query}
         onChange={(event) => setQuery(event.target.value)}
         onBlur={() => {

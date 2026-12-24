@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next'
+
 const SOCIAL_LINKS = [
   { name: 'Facebook', path: 'M14 9h3V5h-3c-2.2 0-4 1.8-4 4v2H7v4h3v7h4v-7h3l1-4h-4V9z' },
   {
@@ -12,22 +14,24 @@ const SOCIAL_LINKS = [
 ]
 
 const LINKS = [
-  'Sesli Betimleme',
-  'Yardım Merkezi',
-  'Hediye Kartları',
-  'Medya Merkezi',
-  'Yatırımcı İlişkileri',
-  'İş İmkanları',
-  'Kullanım Koşulları',
-  'Gizlilik',
-  'Yasal Hükümler',
-  'Çerez Tercihleri',
-  'Kurumsal Bilgiler',
-  'Bize Ulaşın',
-]
+  'components.Footer.audioDescription',
+  'common.helpCenter',
+  'components.Footer.giftCards',
+  'components.Footer.mediaCenter',
+  'components.Footer.investorRelations',
+  'components.Footer.jobs',
+  'components.Footer.terms',
+  'components.Footer.privacy',
+  'components.Footer.legalNotices',
+  'components.Footer.cookiePreferences',
+  'components.Footer.corporateInformation',
+  'components.Footer.contactUs',
+] as const
 
 // The pages and accounts behind these links do not exist yet.
 export function Footer() {
+  const { t } = useTranslation()
+
   return (
     <footer className="mx-auto max-w-5xl px-6 py-16 text-neutral-400">
       <ul className="flex gap-4">
@@ -42,15 +46,15 @@ export function Footer() {
         ))}
       </ul>
       <ul className="mt-5 grid grid-cols-2 gap-3 text-sm md:grid-cols-4">
-        {LINKS.map((label) => (
-          <li key={label}>
+        {LINKS.map((key) => (
+          <li key={key}>
             <a href="#" className="hover:underline">
-              {label}
+              {t(key)}
             </a>
           </li>
         ))}
       </ul>
-      <p className="mt-6 text-xs">Netflix Clone, öğrenme projesi</p>
+      <p className="mt-6 text-xs">{t('components.Footer.tagline')}</p>
     </footer>
   )
 }

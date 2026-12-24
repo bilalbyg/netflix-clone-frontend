@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { Link, NavLink } from 'react-router'
 import { KIDS_ICON_SRC, ProfileImage } from './icons'
 import { NavDropdown } from './NavDropdown'
@@ -9,16 +10,15 @@ import { useVisibleLinkCount } from './useVisibleLinkCount'
 export const LOGO_SRC = '/brand/logo.svg'
 
 // The pages behind these routes do not exist yet. NavLink already highlights the active one from the url.
-// TODO add translation for this items
 const NAV_LINKS = [
-  { label: 'Ana Sayfa', href: '/' },
-  { label: 'Diziler', href: '/series' },
-  { label: 'Filmler', href: '/movies' },
-  { label: 'Oyunlar', href: '/games' },
-  { label: 'Yeni ve Popüler', href: '/new' },
-  { label: "Benim Netflix'im", href: '/my-list' },
-  { label: 'Dile Göre Göz Atın', href: '/browse-by-language' },
-]
+  { key: 'home', href: '/' },
+  { key: 'series', href: '/series' },
+  { key: 'movies', href: '/movies' },
+  { key: 'games', href: '/games' },
+  { key: 'newAndPopular', href: '/new' },
+  { key: 'myNetflix', href: '/my-list' },
+  { key: 'browseByLanguage', href: '/browse-by-language' },
+] as const
 
 function BellIcon() {
   return (
@@ -30,9 +30,11 @@ function BellIcon() {
 }
 
 export function Header() {
+  const { t } = useTranslation()
   const visibleCount = useVisibleLinkCount(NAV_LINKS.length)
-  const inlineLinks = NAV_LINKS.slice(0, visibleCount)
-  const overflowLinks = NAV_LINKS.slice(visibleCount)
+  const links = NAV_LINKS.map(({ key, href }) => ({ label: t(`components.Header.${key}`), href }))
+  const inlineLinks = links.slice(0, visibleCount)
+  const overflowLinks = links.slice(visibleCount)
   // With nothing inline the single menu stands in for the whole navigation
   const collapsedCompletely = visibleCount === 0
 
@@ -52,7 +54,7 @@ export function Header() {
             </Link>
           </h1>
 
-          <nav aria-label="Ana gezinme" className="flex items-center gap-1">
+          <nav aria-label={t('components.Header.mainNavigation')} className="flex items-center gap-1">
             {inlineLinks.map(({ label, href }) => (
               <NavLink
                 key={href}
@@ -71,7 +73,7 @@ export function Header() {
             ))}
             {overflowLinks.length > 0 && (
               <NavDropdown
-                label={collapsedCompletely ? 'Göz at' : 'Daha Fazla'}
+                label={collapsedCompletely ? t('components.Header.browse') : t('components.Header.more')}
                 links={overflowLinks}
                 pill={collapsedCompletely}
               />
@@ -81,12 +83,12 @@ export function Header() {
 
         <div className="flex shrink-0 items-center gap-5 text-white">
           <SearchBox />
-          <button type="button" aria-label="Bildirimler" className="transition hover:text-neutral-300">
+          <button type="button" aria-label={t('components.Header.notifications')} className="transition hover:text-neutral-300">
             <BellIcon />
           </button>
           <Link to="/kids" className="flex items-center gap-2 text-sm">
             <ProfileImage src={KIDS_ICON_SRC} className="size-8" />
-            Çocuk
+            {t('common.kids')}
           </Link>
           <ProfileMenu />
         </div>

@@ -1,4 +1,5 @@
 import { useId, type ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import {
   AVATAR_SRC,
@@ -39,6 +40,7 @@ function MenuLink({ to, onChoose, children }: { to: string; onChoose: () => void
  * placeholders until profiles exist in the backend (step 4).
  */
 export function ProfileMenu() {
+  const { t } = useTranslation()
   const { open, rootRef, toggleRef, onKeyDown, toggle, close } = useDropdown('[role="menuitem"]')
   const menuId = useId()
 
@@ -47,7 +49,7 @@ export function ProfileMenu() {
       <button
         ref={toggleRef}
         type="button"
-        aria-label="Hesap menüsü"
+        aria-label={t('components.ProfileMenu.button')}
         aria-haspopup="menu"
         aria-expanded={open}
         aria-controls={open ? menuId : undefined}
@@ -62,39 +64,39 @@ export function ProfileMenu() {
         <div
           id={menuId}
           role="menu"
-          aria-label="Profiller ve hesap"
+          aria-label={t('components.ProfileMenu.label')}
           className="animate-menu-in absolute right-0 top-full z-50 mt-3 w-80 overflow-hidden rounded-md border border-white/10 bg-neutral-900/95 py-2 shadow-2xl backdrop-blur"
         >
           <MenuLink to="/profiles/1" onChoose={close}>
             <ProfileTile className="bg-sky-500" />
-            Profil 1
+            {t('components.ProfileMenu.profile')}
           </MenuLink>
           <MenuLink to="/kids" onChoose={close}>
             <ProfileImage src={KIDS_ICON_SRC} className="size-9" />
-            Çocuk
+            {t('common.kids')}
           </MenuLink>
           <MenuLink to="/profiles/manage" onChoose={close}>
             <PencilIcon />
-            Profil Yönetimi
+            {t('components.ProfileMenu.manage')}
           </MenuLink>
           <MenuLink to="/profiles/transfer" onChoose={close}>
             <TransferIcon />
-            Profili Aktar
+            {t('components.ProfileMenu.transfer')}
           </MenuLink>
           <MenuLink to="/account" onChoose={close}>
             <PersonIcon />
-            Hesap
+            {t('components.ProfileMenu.account')}
           </MenuLink>
           <MenuLink to="/help" onChoose={close}>
             <HelpIcon />
-            Yardım Merkezi
+            {t('common.helpCenter')}
           </MenuLink>
 
           <div role="separator" className="my-2 border-t border-white/15" />
 
           {/* Sign out is wired together with identity (backend step 3). */}
           <button type="button" role="menuitem" onClick={close} className={ITEM_CLASS}>
-            Netflix oturumunu kapat
+            {t('components.ProfileMenu.signOut')}
           </button>
         </div>
       )}
