@@ -1,0 +1,77 @@
+{
+  "common": {
+    "kids": "Jeunesse",
+    "helpCenter": "Centre d'aide"
+  },
+  "components": {
+    "Header": {
+      "mainNavigation": "Navigation principale",
+      "home": "Accueil",
+      "series": "Séries",
+      "movies": "Films",
+      "games": "Jeux",
+      "newAndPopular": "Nouveautés",
+      "myNetflix": "Mon Netflix",
+      "browseByLanguage": "Explorer par langue",
+      "browse": "Parcourir",
+      "more": "Plus",
+      "notifications": "Notifications"
+    },
+    "SearchBox": {
+      "button": "Rechercher",
+      "placeholder": "Titres, personnes, genres"
+    },
+    "ProfileMenu": {
+      "button": "Menu du compte",
+      "label": "Profils et compte",
+      "profile": "Profil 1",
+      "manage": "Gérer les profils",
+      "transfer": "Transférer le profil",
+      "account": "Compte",
+      "signOut": "Se déconnecter de Netflix"
+    },
+    "Footer": {
+      "audioDescription": "Audiodescription",
+      "giftCards": "Cartes cadeaux",
+      "mediaCenter": "Espace presse",
+      "investorRelations": "Relations investisseurs",
+      "jobs": "Recrutement",
+      "terms": "Conditions d'utilisation",
+      "privacy": "Confidentialité",
+      "legalNotices": "Mentions légales",
+      "cookiePreferences": "Préférences de cookies",
+      "corporateInformation": "Informations sur l'entreprise",
+      "contactUs": "Nous contacter",
+      "tagline": "Netflix Clone, projet d'apprentissage"
+    }
+  },
+  "browse": {
+    "FeaturedBanner": {
+      "label": "À la une",
+      "loadError": "Impossible de charger le titre à la une.",
+      "series": "Série",
+      "movie": "Film",
+      "seasons_one": "{{count}} saison",
+      "seasons_other": "{{count}} saisons",
+      "play": "Lecture",
+      "moreInfo": "Plus d'infos"
+    },
+    "ContentRows": {
+      "loadError": "Impossible de charger les listes.",
+      "next": "{{title}} : suivant",
+      "previous": "{{title}} : précédent"
+    },
+    "CardArtwork": {
+      "new": "Ajout récent",
+      "lastChance": "Dernière chance",
+      "newEpisode": "Nouvel épisode",
+      "watchNow": "Regarder",
+      "newSeason": "Nouvelle saison",
+      "comingSoon": "Bientôt"
+    },
+    "EpisodeCard": {
+      "minutes": "{{minutes}} min",
+      "hoursMinutes": "{{hours}} h {{minutes}} min"
+    }
+  }
+}

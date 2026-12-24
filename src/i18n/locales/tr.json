@@ -1,0 +1,77 @@
+{
+  "common": {
+    "kids": "Çocuk",
+    "helpCenter": "Yardım Merkezi"
+  },
+  "components": {
+    "Header": {
+      "mainNavigation": "Ana gezinme",
+      "home": "Ana Sayfa",
+      "series": "Diziler",
+      "movies": "Filmler",
+      "games": "Oyunlar",
+      "newAndPopular": "Yeni ve Popüler",
+      "myNetflix": "Benim Netflix'im",
+      "browseByLanguage": "Dile Göre Göz Atın",
+      "browse": "Göz at",
+      "more": "Daha Fazla",
+      "notifications": "Bildirimler"
+    },
+    "SearchBox": {
+      "button": "Ara",
+      "placeholder": "İçerik, kişi, tür"
+    },
+    "ProfileMenu": {
+      "button": "Hesap menüsü",
+      "label": "Profiller ve hesap",
+      "profile": "Profil 1",
+      "manage": "Profil Yönetimi",
+      "transfer": "Profili Aktar",
+      "account": "Hesap",
+      "signOut": "Netflix oturumunu kapat"
+    },
+    "Footer": {
+      "audioDescription": "Sesli Betimleme",
+      "giftCards": "Hediye Kartları",
+      "mediaCenter": "Medya Merkezi",
+      "investorRelations": "Yatırımcı İlişkileri",
+      "jobs": "İş İmkanları",
+      "terms": "Kullanım Koşulları",
+      "privacy": "Gizlilik",
+      "legalNotices": "Yasal Hükümler",
+      "cookiePreferences": "Çerez Tercihleri",
+      "corporateInformation": "Kurumsal Bilgiler",
+      "contactUs": "Bize Ulaşın",
+      "tagline": "Netflix Clone, öğrenme projesi"
+    }
+  },
+  "browse": {
+    "FeaturedBanner": {
+      "label": "Öne çıkan içerik",
+      "loadError": "Öne çıkan içerik yüklenemedi.",
+      "series": "Dizi",
+      "movie": "Film",
+      "seasons_one": "{{count}} Sezon",
+      "seasons_other": "{{count}} Sezon",
+      "play": "Oynat",
+      "moreInfo": "Daha Fazla Bilgi"
+    },
+    "ContentRows": {
+      "loadError": "Listeler yüklenemedi.",
+      "next": "{{title}}: sonraki",
+      "previous": "{{title}}: önceki"
+    },
+    "CardArtwork": {
+      "new": "Yeni Eklendi",
+      "lastChance": "İzlemek İçin Son Şans",
+      "newEpisode": "Yeni Bölüm",
+      "watchNow": "Şimdi İzle",
+      "newSeason": "Yeni Sezon",
+      "comingSoon": "Çok Yakında"
+    },
+    "EpisodeCard": {
+      "minutes": "{{minutes}} dk.",
+      "hoursMinutes": "{{hours}} sa. {{minutes}} dk."
+    }
+  }
+}

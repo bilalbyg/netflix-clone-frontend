@@ -1,0 +1,77 @@
+{
+  "common": {
+    "kids": "Kids",
+    "helpCenter": "Help Center"
+  },
+  "components": {
+    "Header": {
+      "mainNavigation": "Main navigation",
+      "home": "Home",
+      "series": "Shows",
+      "movies": "Movies",
+      "games": "Games",
+      "newAndPopular": "New & Popular",
+      "myNetflix": "My Netflix",
+      "browseByLanguage": "Browse by Language",
+      "browse": "Browse",
+      "more": "More",
+      "notifications": "Notifications"
+    },
+    "SearchBox": {
+      "button": "Search",
+      "placeholder": "Titles, people, genres"
+    },
+    "ProfileMenu": {
+      "button": "Account menu",
+      "label": "Profiles and account",
+      "profile": "Profile 1",
+      "manage": "Manage Profiles",
+      "transfer": "Transfer Profile",
+      "account": "Account",
+      "signOut": "Sign out of Netflix"
+    },
+    "Footer": {
+      "audioDescription": "Audio Description",
+      "giftCards": "Gift Cards",
+      "mediaCenter": "Media Center",
+      "investorRelations": "Investor Relations",
+      "jobs": "Jobs",
+      "terms": "Terms of Use",
+      "privacy": "Privacy",
+      "legalNotices": "Legal Notices",
+      "cookiePreferences": "Cookie Preferences",
+      "corporateInformation": "Corporate Information",
+      "contactUs": "Contact Us",
+      "tagline": "Netflix Clone, a learning project"
+    }
+  },
+  "browse": {
+    "FeaturedBanner": {
+      "label": "Featured",
+      "loadError": "Could not load the featured title.",
+      "series": "Series",
+      "movie": "Movie",
+      "seasons_one": "{{count}} Season",
+      "seasons_other": "{{count}} Seasons",
+      "play": "Play",
+      "moreInfo": "More Info"
+    },
+    "ContentRows": {
+      "loadError": "Could not load the lists.",
+      "next": "{{title}}: next",
+      "previous": "{{title}}: previous"
+    },
+    "CardArtwork": {
+      "new": "Recently Added",
+      "lastChance": "Last Chance to Watch",
+      "newEpisode": "New Episode",
+      "watchNow": "Watch Now",
+      "newSeason": "New Season",
+      "comingSoon": "Coming Soon"
+    },
+    "EpisodeCard": {
+      "minutes": "{{minutes}}m",
+      "hoursMinutes": "{{hours}}h {{minutes}}m"
+    }
+  }
+}
